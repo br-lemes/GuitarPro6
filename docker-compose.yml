@@ -1,0 +1,27 @@
+services:
+  guitar-pro-6:
+    build: .
+    container_name: gp6
+    image: br-lemes/guitar-pro-6
+    hostname: ${HOSTNAME}
+    mac_address: 02:42:ac:11:00:02
+    user: ${UID}:${GID}
+    group_add: 
+      - ${AUDIO_GID}
+    environment:
+      - DISPLAY=${DISPLAY}
+      - PULSE_SERVER=unix:/run/pulse/native
+      - HOME=${HOME}
+      - XAUTHORITY=${HOME}/.Xauthority
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ${XAUTHORITY}:${HOME}/.Xauthority:ro
+      - /run/user/1000/pulse:/run/pulse:ro
+      - ./hasd-gpx:${HOME}/hasd-gpx
+      - ./home.config/Arobas Music:${HOME}/.config/Arobas Music
+      - ./home.ArobasMusic:${HOME}/.ArobasMusic
+      - ./updater:/opt/GuitarPro6/updater:ro
+      - ./Data:/opt/GuitarPro6/Data:ro
+    devices:
+      - /dev/snd:/dev/snd
+    init: true
